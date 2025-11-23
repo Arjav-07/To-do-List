@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:todey_list/model/task.dart';
 import 'package:todey_list/screens/add_task_screen.dart';
 import 'package:todey_list/widgets/task_list.dart';
 
-class TaskScreen extends StatelessWidget {
+class TaskScreen extends StatefulWidget {
+
+
   const TaskScreen({super.key});
+
+  @override
+  State<TaskScreen> createState() => _TaskScreenState();
+}
+
+class _TaskScreenState extends State<TaskScreen> {
+    List<Task> tasks = [Task(name: 'Buy milk'), Task(name: 'Walk the dog')];
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +84,7 @@ class TaskScreen extends StatelessWidget {
                   topRight: Radius.circular(30),
                 ),
               ),
-              child:  TaskList(),
+              child:  TaskList(tasks: tasks,),
             ),
           ),
         ],
