@@ -1,18 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:todey_list/screens/add_task_screen.dart';
 import 'package:todey_list/widgets/task_list.dart';
 
 class TaskScreen extends StatelessWidget {
   const TaskScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.lightBlueAccent,
-      floatingActionButton: FloatingActionButton(onPressed: () {},
-      backgroundColor: Colors.lightBlueAccent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(30)),
-      ),
-      child: const Icon(Icons.add,color: Colors.white,),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (context) => AddTaskScreen(),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+            ),
+          );
+        },
+        backgroundColor: Colors.lightBlueAccent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(30)),
+        ),
+        child: const Icon(Icons.add, color: Colors.white),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,8 +37,8 @@ class TaskScreen extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                const CircleAvatar(
+              children: const <Widget>[
+                CircleAvatar(
                   radius: 30,
                   backgroundColor: Colors.white,
                   child: Icon(
@@ -36,8 +47,8 @@ class TaskScreen extends StatelessWidget {
                     color: Colors.lightBlueAccent,
                   ),
                 ),
-                const SizedBox(height: 10),
-                const Text(
+                SizedBox(height: 10),
+                Text(
                   'Todey',
                   style: TextStyle(
                     color: Colors.white,
@@ -45,24 +56,25 @@ class TaskScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const Text(
+                Text(
                   '12 Tasks',
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
               ],
             ),
           ),
+          SizedBox(height: 20),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 20.0),
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
+                  topLeft: Radius.circular(30),
+                  topRight: Radius.circular(30),
                 ),
               ),
-              child: TaskList(),
+              child:  TaskList(),
             ),
           ),
         ],
