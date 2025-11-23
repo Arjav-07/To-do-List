@@ -11,13 +11,15 @@ class TaskList extends StatelessWidget {
       builder: (context, taskData, child) {
         return ListView.builder(
           itemBuilder: (context, index) {
+            final task = taskData.tasks[index];
             return TaskTile(
-              isChecked: taskData.tasks[index].isDone,
-              taskTitle: taskData.tasks[index].name,
+              isChecked: task.isDone,
+              taskTitle: task.name,
             CheckboxCallback: (checkboxState) {
-              // setState(() {
-              //   Provider.of<TaskData>(context, listen: false).tasks[index].toggleDone();
-              // });
+              taskData.updateTask(task);
+            },
+            onLongPressCallback: () {
+              taskData.deleteTask(task);
             },
           );
         },
