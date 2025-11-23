@@ -1,23 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:todey_list/model/task.dart';
+import 'package:provider/provider.dart';
+import 'package:todey_list/model/task_data.dart';
 import 'package:todey_list/screens/add_task_screen.dart';
 import 'package:todey_list/widgets/task_list.dart';
 
-class TaskScreen extends StatefulWidget {
-  @override
-  State<TaskScreen> createState() => _TaskScreenState();
-}
-
-class _TaskScreenState extends State<TaskScreen> {
-  List<Task> tasks = [
-    Task(name: 'Buy milk'),
-    Task(name: 'Walk the dog'),
-  ];
+class TaskScreen extends StatelessWidget {
 
   void addNewTask(String newTaskTitle) {
-    setState(() {
-      tasks.add(Task(name: newTaskTitle));
-    });
+    // setState(() {
+    //   tasks.add(Task(name: newTaskTitle));
+    // });
   }
 
   @override
@@ -29,7 +21,7 @@ class _TaskScreenState extends State<TaskScreen> {
           showModalBottomSheet(
             context: context,
             isScrollControlled: true,
-            builder: (context) => AddTaskScreen(addNewTask),
+            builder: (context) => AddTaskScreen(),
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
             ),
@@ -76,7 +68,7 @@ class _TaskScreenState extends State<TaskScreen> {
 
                 // ---------- Task Counter ----------
                 Text(
-                  '${tasks.length} Tasks',
+                  '${Provider.of<TaskData>(context).taskCount} Tasks',
                   style: const TextStyle(color: Colors.white, fontSize: 18),
                 ),
               ],
@@ -94,7 +86,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   topRight: Radius.circular(30),
                 ),
               ),
-              child: TaskList(tasks: tasks),
+              child: TaskList(),
             ),
           ),
         ],

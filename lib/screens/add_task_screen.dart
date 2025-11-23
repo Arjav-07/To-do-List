@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:todey_list/model/task_data.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  final Function? addTaskCallback;
-
-  AddTaskScreen(this.addTaskCallback);
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
 }
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
-  String newTaskTitle = '';
+  late String newTaskTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -59,10 +58,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
 
             ElevatedButton(
               onPressed: () {
-                if (newTaskTitle.trim().isNotEmpty) {
-                  widget.addTaskCallback!(newTaskTitle);
-                  Navigator.pop(context);  // Close bottom sheet
-                }
+                Provider.of<TaskData>(context).addTask(newTaskTitle);
+                Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.lightBlueAccent,
