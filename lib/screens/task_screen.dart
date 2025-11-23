@@ -4,16 +4,21 @@ import 'package:todey_list/screens/add_task_screen.dart';
 import 'package:todey_list/widgets/task_list.dart';
 
 class TaskScreen extends StatefulWidget {
-
-
-  const TaskScreen({super.key});
-
   @override
   State<TaskScreen> createState() => _TaskScreenState();
 }
 
 class _TaskScreenState extends State<TaskScreen> {
-    List<Task> tasks = [Task(name: 'Buy milk'), Task(name: 'Walk the dog')];
+  List<Task> tasks = [
+    Task(name: 'Buy milk'),
+    Task(name: 'Walk the dog'),
+  ];
+
+  void addNewTask(String newTaskTitle) {
+    setState(() {
+      tasks.add(Task(name: newTaskTitle));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +28,8 @@ class _TaskScreenState extends State<TaskScreen> {
         onPressed: () {
           showModalBottomSheet(
             context: context,
-            builder: (context) => AddTaskScreen(),
+            isScrollControlled: true,
+            builder: (context) => AddTaskScreen(addNewTask),
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
             ),
@@ -38,6 +44,7 @@ class _TaskScreenState extends State<TaskScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // ---------- HEADER ----------
           Container(
             padding: const EdgeInsets.only(
               top: 60.0,
@@ -47,8 +54,8 @@ class _TaskScreenState extends State<TaskScreen> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const <Widget>[
-                CircleAvatar(
+              children: <Widget>[
+                const CircleAvatar(
                   radius: 30,
                   backgroundColor: Colors.white,
                   child: Icon(
@@ -57,8 +64,8 @@ class _TaskScreenState extends State<TaskScreen> {
                     color: Colors.lightBlueAccent,
                   ),
                 ),
-                SizedBox(height: 10),
-                Text(
+                const SizedBox(height: 10),
+                const Text(
                   'Todey',
                   style: TextStyle(
                     color: Colors.white,
@@ -66,17 +73,20 @@ class _TaskScreenState extends State<TaskScreen> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+
+                // ---------- Task Counter ----------
                 Text(
-                  '12 Tasks',
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  '${tasks.length} Tasks',
+                  style: const TextStyle(color: Colors.white, fontSize: 18),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 20),
+
+          // ---------- TASK LIST ----------
           Expanded(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
@@ -84,7 +94,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   topRight: Radius.circular(30),
                 ),
               ),
-              child:  TaskList(tasks: tasks,),
+              child: TaskList(tasks: tasks),
             ),
           ),
         ],
